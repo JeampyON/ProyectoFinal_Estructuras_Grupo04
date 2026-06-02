@@ -1,0 +1,428 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - SmartFISEI UTA{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background-color: #eef3f8 !important;
+    }
+
+    .dashboard-hero {
+        background: linear-gradient(135deg, #0f2a54 0%, #1e4a8a 100%);
+        border-radius: 1.5rem;
+        color: #f5f7fb;
+        padding: 32px;
+        margin-bottom: 30px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 18px 50px rgba(15, 42, 84, 0.16);
+        animation: fadeInUp 0.8s ease both;
+    }
+
+    .dashboard-hero::before {
+        content: '';
+        position: absolute;
+        right: -40px;
+        top: -40px;
+        width: 220px;
+        height: 220px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        filter: blur(18px);
+    }
+
+    .dashboard-hero::after {
+        content: '';
+        position: absolute;
+        left: -30px;
+        bottom: -20px;
+        width: 180px;
+        height: 180px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+        filter: blur(14px);
+    }
+
+    .hero-title {
+        font-size: 2.3rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        margin-bottom: 0.4rem;
+    }
+
+    .hero-subtitle {
+        max-width: 720px;
+        color: rgba(245, 247, 251, 0.85);
+        font-size: 1rem;
+        line-height: 1.75;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0.85rem 1.2rem;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #f5f7fb;
+        font-weight: 600;
+        margin-right: 0.8rem;
+    }
+
+    .hero-pill i {
+        color: #f1c40f;
+    }
+
+    .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-top: 26px;
+    }
+
+    .metric-card {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1rem;
+        padding: 22px;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        animation: fadeInUp 0.9s ease both;
+        animation-delay: 0.1s;
+    }
+
+    .metric-card strong {
+        display: block;
+        color: #f4f6fb;
+        font-size: 0.85rem;
+        margin-bottom: 0.6rem;
+        letter-spacing: 0.02em;
+    }
+
+    .metric-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ffffff;
+    }
+
+    .hero-actions {
+        margin-top: 24px;
+    }
+
+    .hero-actions a {
+        min-width: 190px;
+    }
+
+    .section-title {
+        color: #1b3050;
+        font-weight: 700;
+        font-size: 1.65rem;
+        margin-bottom: 24px;
+        position: relative;
+        animation: fadeInUp 0.9s ease both;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 50px;
+        height: 4px;
+        background-color: #1e4a8a;
+        border-radius: 999px;
+        margin-top: 10px;
+    }
+
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    .module-card {
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 24px 60px rgba(18, 52, 99, 0.08);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        cursor: pointer;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        min-height: 260px;
+        animation: fadeInUp 1s ease both;
+    }
+
+    .module-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 28px 70px rgba(18, 52, 99, 0.12);
+    }
+
+    .module-header {
+        height: 8px;
+        width: 100%;
+    }
+
+    .module-body {
+        padding: 28px;
+        flex-grow: 1;
+    }
+
+    .icon-circle {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.55rem;
+        margin-bottom: 18px;
+        box-shadow: inset 0 0 0 0 rgba(0,0,0,0.08);
+        transition: box-shadow 0.4s ease;
+    }
+
+    .module-card:hover .icon-circle {
+        box-shadow: inset 0 0 0 12px rgba(0,0,0,0.03);
+    }
+
+    .module-title {
+        color: #1b3050;
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .module-desc {
+        color: #5b6778;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .module-footer {
+        padding: 16px 24px;
+        border-top: 1px solid #eef0f5;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #1e4a8a;
+    }
+
+    .quick-access {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid #dde3ef;
+        padding: 28px;
+        margin-top: 10px;
+        box-shadow: 0 10px 30px rgba(15, 42, 84, 0.04);
+        animation: fadeInUp 1.05s ease both;
+    }
+
+    .quick-access h6 {
+        color: #1b3050;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .quick-access .btn {
+        min-width: 170px;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-hero">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start gap-4">
+        <div class="hero-text">
+            <div class="hero-pill"><i class="bi bi-building"></i> Universidad Técnica de Ambato</div>
+            <h1 class="hero-title">Panel Institucional SMART FISEI</h1>
+            <p class="hero-subtitle">Bienvenido al portal administrativo de la Facultad de Ingeniería en Sistemas. Aquí centralizamos los turnos, trámites, documentos y rutas internas con una experiencia segura, profesional y conservadora.</p>
+            <div class="hero-actions d-flex flex-wrap gap-3">
+                <a href="{% url 'rutas:mapa' %}" class="btn btn-light btn-lg shadow-sm">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Ver rutas internas
+                </a>
+                <a href="{% url 'documentos:jerarquia' %}" class="btn btn-outline-light btn-lg shadow-sm text-white border-white">
+                    <i class="bi bi-file-earmark-text-fill me-2"></i>Documentación oficial
+                </a>
+            </div>
+        </div>
+        <div class="hero-metrics">
+            <div class="metric-card">
+                <strong>Usuario conectado</strong>
+                <div class="metric-value">{{ request.user.get_full_name|default:request.user.username }}</div>
+            </div>
+            <div class="metric-card">
+                <strong>Rol del usuario</strong>
+                <div class="metric-value">
+                    {% if request.user.rol == 'admin' %}Administrador
+                    {% elif request.user.rol == 'administrativo' %}Administrativo
+                    {% elif request.user.rol == 'docente' %}Docente
+                    {% elif request.user.rol == 'estudiante' %}Estudiante
+                    {% endif %}
+                </div>
+            </div>
+            <div class="metric-card">
+                <strong>Campus</strong>
+                <div class="metric-value">FISEI - SMART UTA</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Módulos del Sistema</h2>
+
+<div class="modules-grid">
+    <div class="module-card" onclick="window.location.href='{% url 'turnos:estado_cola' %}'">
+        <div class="module-header" style="background-color: #1e4a8a;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(30, 74, 138, 0.1); color: #1e4a8a;">
+                <i class="bi bi-ticket-perforated"></i>
+            </div>
+            <div class="module-title">Turnos de Atención</div>
+            <div class="module-desc">Solicita y consulta el estado de tus turnos de atención con total claridad institucional.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+
+    {% if request.user.rol == 'administrativo' or request.user.rol == 'admin' %}
+    <div class="module-card" onclick="window.location.href='{% url 'turnos:dashboard_administrativo' %}'">
+        <div class="module-header" style="background-color: #0d6efd;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(13, 110, 253, 0.08); color: #0d6efd;">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="module-title">Atender Turnos</div>
+            <div class="module-desc">Accede al panel administrativo para llamar y atender turnos desde la ventanilla.</div>
+        </div>
+        <div class="module-footer">Ir al panel →</div>
+    </div>
+
+    <div class="module-card" onclick="window.location.href='{% url 'tramites:gestion_administrativa' %}'">
+        <div class="module-header" style="background-color: #fd7e14;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(253, 126, 20, 0.1); color: #fd7e14;">
+                <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div class="module-title">Atender Trámites</div>
+            <div class="module-desc">Gestiona y cambia el estado de todos los trámites en proceso del sistema.</div>
+        </div>
+        <div class="module-footer">Ir al panel →</div>
+    </div>
+    {% endif %}
+
+    <div class="module-card" onclick="window.location.href='{% url 'tramites:mis_tramites' %}'">
+        <div class="module-header" style="background-color: #c17f00;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(193, 127, 0, 0.1); color: #c17f00;">
+                <i class="bi bi-folder2-open"></i>
+            </div>
+            <div class="module-title">Mis Trámites</div>
+            <div class="module-desc">Registra y monitorea tus trámites oficiales en el entorno universitario.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+
+    <div class="module-card" onclick="window.location.href='{% url 'documentos:jerarquia' %}'">
+        <div class="module-header" style="background-color: #1f8b52;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(31, 139, 82, 0.1); color: #1f8b52;">
+                <i class="bi bi-file-earmark-richtext"></i>
+            </div>
+            <div class="module-title">Documentos Institucionales</div>
+            <div class="module-desc">Accede a reglamentos, formularios y documentos oficiales con estructura académica.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+
+    <div class="module-card" onclick="window.location.href='{% url 'rutas:mapa' %}'">
+        <div class="module-header" style="background-color: #6f42c1;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(111, 66, 193, 0.1); color: #6f42c1;">
+                <i class="bi bi-map"></i>
+            </div>
+            <div class="module-title">Rutas Internas</div>
+            <div class="module-desc">Encuentra la ruta más corta entre laboratorios, aulas y oficinas de la facultad.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+
+    <div class="module-card" onclick="window.location.href='{% url 'historial:historial' %}'">
+        <div class="module-header" style="background-color: #d33e4d;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(211, 62, 77, 0.1); color: #d33e4d;">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="module-title">Mi Historial</div>
+            <div class="module-desc">Revisa tus acciones recientes registradas en el sistema SmartFISEI.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+
+    {% if request.user.rol == 'estudiante' or request.user.rol == 'docente' %}
+    <div class="module-card" onclick="window.location.href='{% url 'historial:expedientes' %}'">
+        <div class="module-header" style="background-color: #117a65;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(17, 122, 101, 0.1); color: #117a65;">
+                <i class="bi bi-journal-text"></i>
+            </div>
+            <div class="module-title">Mis Expedientes</div>
+            <div class="module-desc">Navega entre tus trámites activos y revisa su evolución detallada.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+    {% endif %}
+
+    {% if request.user.rol == 'admin' %}
+    <div class="module-card" onclick="window.location.href='{% url 'historial:reportes' %}'">
+        <div class="module-header" style="background-color: #1e2f4f;"></div>
+        <div class="module-body">
+            <div class="icon-circle" style="background-color: rgba(30, 47, 79, 0.1); color: #1e2f4f;">
+                <i class="bi bi-bar-chart-line"></i>
+            </div>
+            <div class="module-title">Reportes Globales</div>
+            <div class="module-desc">Genera reportes estadísticos de trámites por período, estado o tipo.</div>
+        </div>
+        <div class="module-footer">Abrir módulo →</div>
+    </div>
+    {% endif %}
+</div>
+
+<div class="quick-access shadow-sm">
+    <h6><i class="bi bi-lightning-charge-fill me-2"></i>Accesos directos</h6>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'turnos:estado_cola' %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-people me-1"></i>Ver cola de turnos
+        </a>
+        {% if request.user.rol == 'administrativo' or request.user.rol == 'admin' %}
+        <a href="{% url 'turnos:dashboard_administrativo' %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-person-badge me-1"></i>Atender Turno
+        </a>
+        <a href="{% url 'tramites:gestion_administrativa' %}" class="btn btn-outline-warning btn-sm">
+            <i class="bi bi-checkbox2-checked me-1"></i>Gestionar Trámites
+        </a>
+        {% endif %}
+        <a href="{% url 'tramites:solicitar_tramite' %}" class="btn btn-outline-secondary btn-sm text-dark">
+            <i class="bi bi-plus-circle me-1"></i>Nuevo trámite
+        </a>
+        <a href="{% url 'documentos:jerarquia' %}" class="btn btn-outline-success btn-sm">
+            <i class="bi bi-search me-1"></i>Buscar documento
+        </a>
+        <a href="{% url 'rutas:mapa' %}" class="btn btn-outline-info btn-sm">
+            <i class="bi bi-geo-alt me-1"></i>Buscar ruta
+        </a>
+    </div>
+</div>
+{% endblock %}

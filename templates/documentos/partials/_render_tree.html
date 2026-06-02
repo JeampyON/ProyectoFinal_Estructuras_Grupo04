@@ -1,0 +1,35 @@
+<div class="tree-node">
+    <div class="node-box">
+        <div class="node-title">
+            <div class="d-flex align-items-center">
+                <span class="node-badge badge-{{ nodo_arbol.dato.tipo }}">{{ nodo_arbol.dato.get_tipo_display.0|upper }}</span>
+                <span class="node-name">{{ nodo_arbol.dato.nombre }}</span>
+            </div>
+            {% if user.rol == 'admin' %}
+            <div class="node-actions">
+                <a href="{% url 'documentos:editar_nodo' nodo_arbol.dato.id %}" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-edit"></i>
+                </a>
+                <a href="{% url 'documentos:eliminar_nodo' nodo_arbol.dato.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar este nodo y todos sus hijos?')">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if nodo_arbol.dato.documentos.exists %}
+        <div class="document-list">
+            {% for doc in nodo_arbol.dato.documentos.all %}
+            <div class="doc-entry">
+                <i class="far fa-file-pdf"></i>
+                <a href="{% url 'documentos:ver_documento' doc.id %}" class="doc-link">{{ doc.nombre }}</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    {% for hijo in nodo_arbol.hijos %}
+        {% include 'documentos/partials/_render_tree.html' with nodo_arbol=hijo %}
+    {% endfor %}
+</div>

@@ -1,0 +1,385 @@
+{% extends 'base.html' %}
+
+{% block title %}Documentación Institucional - SMART{% endblock %}
+
+{% block extra_css %}
+<style>
+    .document-header {
+        background: linear-gradient(135deg, #0f2a54 0%, #1e4a8a 100%);
+        color: #f5f7fb;
+        border-radius: 1.5rem;
+        padding: 34px;
+        margin-bottom: 30px;
+        box-shadow: 0 18px 50px rgba(15, 42, 84, 0.16);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 0.8s ease both;
+    }
+
+    .document-header::before {
+        content: '';
+        position: absolute;
+        right: -40px;
+        top: -40px;
+        width: 190px;
+        height: 190px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        filter: blur(18px);
+    }
+
+    .document-header::after {
+        content: '';
+        position: absolute;
+        left: -30px;
+        bottom: -20px;
+        width: 170px;
+        height: 170px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+        filter: blur(14px);
+    }
+
+    .document-header h4 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.65rem;
+    }
+
+    .document-header p {
+        max-width: 720px;
+        color: rgba(245, 247, 251, 0.88);
+        line-height: 1.75;
+        margin-bottom: 1rem;
+    }
+
+    .document-header .label-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        padding: 0.85rem 1rem;
+        color: #f5f7fb;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .document-card {
+        border-radius: 1.5rem;
+        box-shadow: 0 24px 60px rgba(18, 52, 99, 0.08);
+        border: none;
+        overflow: hidden;
+    }
+
+    .document-card .card-header {
+        background: #1e4a8a;
+        border: none;
+        color: #ffffff;
+    }
+
+    .document-card .card-body {
+        padding: 2rem;
+        background: #ffffff;
+    }
+
+    .tree-structure {
+        background: #f8fafc;
+        border-radius: 1.25rem;
+        padding: 1.25rem;
+        border: 1px solid #dde3ef;
+    }
+
+    .tree-node {
+        margin-left: 0;
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .node-box {
+        background: #ffffff;
+        border: 1px solid #e6ebf3;
+        border-radius: 1rem;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1rem;
+        position: relative;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .node-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 40px rgba(18, 52, 99, 0.08);
+    }
+
+    .node-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding-bottom: 0.25rem;
+        border-bottom: 1px solid #eef2f7;
+        margin-bottom: 0.9rem;
+    }
+
+    .node-name {
+        font-weight: 700;
+        color: #1b3050;
+        font-size: 1rem;
+    }
+
+    .node-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-weight: 700;
+        margin-right: 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .badge-facultad { background-color: #1e4a8a; }
+    .badge-departamento { background-color: #198754; }
+    .badge-carrera { background-color: #c17f00; }
+    .badge-area { background-color: #6c757d; }
+
+    .node-actions {
+        display: flex;
+        gap: 0.75rem;
+        opacity: 0;
+        transform: translateY(-4px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .node-actions.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .document-list {
+        padding-left: 0.5rem;
+        border-left: 3px solid #1e4a8a;
+    }
+
+    .doc-entry {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+        color: #1b3050;
+    }
+
+    .doc-entry i {
+        width: 28px;
+        text-align: center;
+        color: #dc3545;
+    }
+
+    .doc-link {
+        color: #1e4a8a;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .doc-link:hover {
+        text-decoration: underline;
+    }
+
+    .search-card,
+    .legend-card {
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 60px rgba(18, 52, 99, 0.08);
+        border: none;
+        overflow: hidden;
+    }
+
+    .search-card .card-header,
+    .legend-card .card-header {
+        background: #1e4a8a;
+        border: none;
+        color: #ffffff;
+    }
+
+    .search-card .card-body,
+    .legend-card .card-body {
+        background: #ffffff;
+        padding: 1.8rem;
+    }
+
+    .search-card .input-group .form-control {
+        border-radius: 0.85rem 0 0 0.85rem;
+    }
+
+    .search-card .input-group .btn {
+        border-radius: 0 0.85rem 0.85rem 0;
+    }
+
+    .result-item {
+        border-radius: 1rem;
+        border: 1px solid #eef2f7;
+        padding: 0.95rem 1rem;
+        margin-bottom: 0.85rem;
+        background: #f8fafc;
+    }
+
+    .result-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.85rem 0;
+        border-bottom: 1px solid #eef2f7;
+        color: #5b6778;
+    }
+
+    .legend-item:last-child {
+        border-bottom: none;
+    }
+
+    .legend-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: #ffffff;
+    }
+
+    .legend-chip.bg-primary { background: #1e4a8a; }
+    .legend-chip.bg-success { background: #198754; }
+    .legend-chip.bg-warning { background: #c17f00; color: #000; }
+    .legend-chip.bg-secondary { background: #6c757d; }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="document-header">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h4><i class="fas fa-book-open me-2"></i>Documentación Institucional SMART FISEI</h4>
+            <p>Accede a la documentación oficial de la facultad con una vista prioritaria, moderna y ordenada. Aquí se centraliza toda la información relevante para la gestión académica y administrativa.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="label-highlight"><i class="bi bi-building"></i>UTA • FISEI</div>
+        </div>
+    </div>
+</div>
+
+<div class="row gy-4">
+    <div class="col-lg-8">
+        <div class="card document-card">
+            <div class="card-header d-flex justify-content-between align-items-center py-3 px-4">
+                <div>
+                    <h5 class="mb-1">Jerarquía Documental</h5>
+                    <small class="text-light">Navega el árbol de documentos oficiales por facultad, departamento y área.</small>
+                </div>
+                {% if user.rol == 'admin' or user.rol == 'administrativo' %}
+                <div class="btn-group btn-group-sm">
+                    <a href="{% url 'documentos:crear_nodo' %}" class="btn btn-light text-dark">
+                        <i class="fas fa-plus me-1"></i>Nuevo Nodo
+                    </a>
+                    <a href="{% url 'documentos:subir_documento' %}" class="btn btn-light text-dark">
+                        <i class="fas fa-file-upload me-1"></i>Subir Documento
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <div class="tree-structure">
+                    {% if raiz %}
+                        {% include 'documentos/partials/_render_tree.html' with nodo_arbol=raiz %}
+                    {% else %}
+                        <div class="text-center text-muted py-5">No se ha inicializado la jerarquía de documentos.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card search-card mb-4">
+            <div class="card-header py-3 px-4">
+                <h5 class="mb-0"><i class="fas fa-search me-2"></i>Buscador Institucional</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" class="mb-4">
+                    <div class="input-group">
+                        <input type="text" name="q" class="form-control" placeholder="Buscar documento o área..." value="{{ query|default:'' }}">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <small class="text-muted">Búsqueda mediante recorrido DFS del árbol académico.</small>
+                </form>
+
+                {% if query %}
+                    <h6 class="mb-3">Resultados para "{{ query }}":</h6>
+                    {% if resultados %}
+                        {% for res in resultados %}
+                        <div class="result-item">
+                            {% if res.tipo == 'Nodo' %}
+                                <span class="badge badge-{{ res.obj.tipo }} me-2">{{ res.obj.get_tipo_display }}</span>
+                                <span class="fw-semibold">{{ res.obj.nombre }}</span>
+                            {% else %}
+                                <div class="doc-entry">
+                                    <i class="far fa-file-pdf"></i>
+                                    <div>
+                                        <a href="{% url 'documentos:ver_documento' res.obj.id %}" class="doc-link">{{ res.obj.nombre }}</a><br>
+                                        <small class="text-muted">Ubicación: {{ res.ruta }}</small>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="result-item text-muted">No se encontraron resultados.</div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card legend-card">
+            <div class="card-header py-3 px-4">
+                <h5 class="mb-0">Leyenda</h5>
+            </div>
+            <div class="card-body">
+                <div class="legend-item"><span class="legend-chip bg-primary">F</span> Facultad</div>
+                <div class="legend-item"><span class="legend-chip bg-success">D</span> Departamento</div>
+                <div class="legend-item"><span class="legend-chip bg-warning">C</span> Carrera</div>
+                <div class="legend-item"><span class="legend-chip bg-secondary">A</span> Área / Oficina</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.node-title').forEach(el => {
+            const actions = el.querySelector('.node-actions');
+            if (!actions) return;
+            el.addEventListener('mouseenter', () => actions.classList.add('visible'));
+            el.addEventListener('mouseleave', () => actions.classList.remove('visible'));
+        });
+    });
+</script>
+{% endblock %}

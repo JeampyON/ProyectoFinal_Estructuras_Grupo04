@@ -1,0 +1,400 @@
+{% extends 'base.html' %}
+
+{% block title %}Mapa de la FISEI - SMART{% endblock %}
+
+{% block extra_css %}
+<link href="https://unpkg.com/vis-network/styles/vis-network.min.css" rel="stylesheet" type="text/css" />
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #0f2a54 0%, #1e4a8a 100%);
+        color: #f5f7fb;
+        border-radius: 1.5rem;
+        padding: 32px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(15, 42, 84, 0.16);
+        animation: fadeInUp 0.8s ease both;
+    }
+
+    .page-header::before {
+        content: '';
+        position: absolute;
+        right: -40px;
+        top: -40px;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        filter: blur(18px);
+    }
+
+    .page-header::after {
+        content: '';
+        position: absolute;
+        left: -30px;
+        bottom: -20px;
+        width: 180px;
+        height: 180px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+        filter: blur(14px);
+    }
+
+    .page-header h4 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .page-header p {
+        max-width: 720px;
+        line-height: 1.75;
+        color: rgba(245, 247, 251, 0.85);
+    }
+
+    .section-title {
+        color: #1b3050;
+        font-weight: 700;
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        position: relative;
+        animation: fadeInUp 0.85s ease both;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 50px;
+        height: 4px;
+        background-color: #1e4a8a;
+        border-radius: 999px;
+        margin-top: 10px;
+    }
+
+    .search-panel {
+        background: #ffffff;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 60px rgba(18, 52, 99, 0.08);
+        padding: 28px;
+        margin-bottom: 28px;
+        animation: fadeInUp 0.9s ease both;
+    }
+
+    .search-panel .form-label {
+        font-weight: 700;
+        color: #1b3050;
+    }
+
+    .search-panel .btn-primary {
+        background: #1e4a8a;
+        border-color: #1e4a8a;
+    }
+
+    .search-panel .btn-primary:hover {
+        background: #163b6d;
+        border-color: #163b6d;
+    }
+
+    .status-card {
+        border-radius: 1rem;
+        border: 1px solid #dde3ef;
+        background: #f8fafc;
+        padding: 20px;
+        margin-top: 22px;
+        box-shadow: 0 10px 30px rgba(15, 42, 84, 0.04);
+        animation: fadeInUp 0.9s ease both;
+    }
+
+    .status-card h5 {
+        color: #1b3050;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+    }
+
+    .status-card p {
+        color: #5b6778;
+        line-height: 1.7;
+    }
+
+    .status-card .route-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        color: #1e4a8a;
+        font-weight: 600;
+    }
+
+    .status-card .route-list i {
+        color: #1e4a8a;
+    }
+
+    #grafo-fisei {
+        height: 640px;
+        width: 100%;
+        border-radius: 1.25rem;
+        border: 1px solid #dde3ef;
+        background-color: #ffffff;
+        overflow: hidden;
+        animation: fadeInUp 1s ease both;
+    }
+
+    .map-card {
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(18, 52, 99, 0.08);
+        border: none;
+    }
+
+    .map-card .card-footer {
+        background: #ffffff;
+        border-top: 1px solid #eef0f5;
+    }
+
+    .legend-item {
+        display: inline-flex;
+        align-items: center;
+        margin-right: 18px;
+        font-size: 0.95rem;
+        color: #5b6778;
+        margin-bottom: 8px;
+    }
+
+    .legend-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        margin-right: 8px;
+    }
+
+    .legend-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: #f5f7fb;
+        margin-right: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #dde3ef;
+    }
+
+    .legend-chip .legend-color {
+        margin-right: 10px;
+    }
+
+    .label-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        background: rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        padding: 0.85rem 1rem;
+        color: #f5f7fb;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h4><i class="fas fa-route me-2"></i>Navegación Interna de la FISEI</h4>
+            <p>Encuentra rutas internas desde aulas, laboratorios y oficinas, con una experiencia visual profesional, clara y con estilo institucional.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <div class="label-highlight"><i class="bi bi-building"></i>SMART FISEI • Campus UTA</div>
+        </div>
+    </div>
+    <div class="row mt-4">
+        <div class="col-12 text-lg-end">
+            <a href="{% url 'usuarios:dashboard' %}" class="btn btn-outline-light btn-lg shadow-sm">
+                <i class="bi bi-arrow-left-circle me-2"></i>Volver al Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="search-panel">
+    <h2 class="section-title">Buscar ruta</h2>
+    <form action="{% url 'rutas:buscar_ruta' %}" method="post" class="row g-4 align-items-end">
+        {% csrf_token %}
+        <div class="col-md-5">
+            <label for="origen_id" class="form-label">Punto de Origen</label>
+            <select name="origen_id" id="origen_id" class="form-select form-select-lg" required>
+                <option value="">Seleccione ubicación...</option>
+                {% for e in espacios_select %}
+                <option value="{{ e.id }}">[{{ e.bloque }} - P{{ e.piso }}] {{ e.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-5">
+            <label for="destino_id" class="form-label">Punto de Destino</label>
+            <select name="destino_id" id="destino_id" class="form-select form-select-lg" required>
+                <option value="">Seleccione ubicación...</option>
+                {% for e in espacios_select %}
+                <option value="{{ e.id }}">[{{ e.bloque }} - P{{ e.piso }}] {{ e.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-search-location me-2"></i>Buscar
+            </button>
+        </div>
+    </form>
+
+    {% if busqueda_realizada %}
+        <div class="status-card">
+            {% if ruta_ids %}
+                <h5><i class="fas fa-check-circle text-success me-2"></i>Ruta encontrada</h5>
+                <div class="route-list">
+                    {% for e in espacios_ruta %}
+                        <span>{{ e.nombre }}</span>
+                        {% if not forloop.last %}
+                            <i class="fas fa-chevron-right"></i>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                <p class="mt-3 mb-0"><strong>Distancia estimada:</strong> {{ distancia_total }} metros</p>
+            {% else %}
+                <h5><i class="fas fa-exclamation-triangle text-warning me-2"></i>Ruta no disponible</h5>
+                <p>No se encontró una ruta disponible entre esos dos espacios. Verifica las ubicaciones y vuelve a intentar.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card map-card">
+            <div class="card-body p-0">
+                <div id="grafo-fisei"></div>
+            </div>
+            <div class="card-footer py-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-center gap-2">
+                    <div class="legend-chip"><span class="legend-color" style="background-color: #4A90D9;"></span>Aulas</div>
+                    <div class="legend-chip"><span class="legend-color" style="background-color: #27AE60;"></span>Laboratorios</div>
+                    <div class="legend-chip"><span class="legend-color" style="background-color: #E67E22;"></span>Oficinas</div>
+                    <div class="legend-chip"><span class="legend-color" style="background-color: #95A5A6;"></span>Conexiones/Entradas</div>
+                    <div class="legend-chip"><span class="legend-color" style="border: 2px solid #E74C3C; background: transparent;"></span>Ruta Seleccionada</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const espacios = {{ espacios_json|safe }};
+        const conexiones = {{ conexiones_json|safe }};
+        const rutaIds = {{ ruta_ids|default:"[]" }};
+
+        const nodes = new vis.DataSet(espacios.map(e => {
+            let color = { background: '#95A5A6', border: '#707B7C' };
+            let shape = 'dot';
+            let size = 10;
+            let borderWidth = 1;
+
+            if (e.tipo === 'aula') {
+                color = { background: '#4A90D9', border: '#2C5F8A' };
+                shape = 'box';
+                size = 24;
+            } else if (e.tipo === 'laboratorio') {
+                color = { background: '#27AE60', border: '#1A7A40' };
+                shape = 'box';
+                size = 24;
+            } else if (e.tipo === 'oficina') {
+                color = { background: '#E67E22', border: '#B35C10' };
+                shape = 'box';
+                size = 24;
+            }
+
+            if (rutaIds.includes(e.id)) {
+                color.border = '#E74C3C';
+                borderWidth = 4;
+            }
+
+            return {
+                id: e.id,
+                label: e.label,
+                title: e.title,
+                shape: shape,
+                color: color,
+                size: size,
+                borderWidth: borderWidth,
+                font: { size: 12, face: 'arial', color: '#172b4d' }
+            };
+        }));
+
+        const edges = new vis.DataSet(conexiones.map(c => {
+            let color = '#BDC3C7';
+            let width = 1.5;
+
+            for (let i = 0; i < rutaIds.length - 1; i++) {
+                if ((c.from === rutaIds[i] && c.to === rutaIds[i+1]) ||
+                    (c.from === rutaIds[i+1] && c.to === rutaIds[i])) {
+                    color = '#E74C3C';
+                    width = 4;
+                    break;
+                }
+            }
+
+            return {
+                from: c.from,
+                to: c.to,
+                label: c.label,
+                color: { color: color },
+                width: width,
+                font: { size: 10, align: 'middle', color: '#4a4a4a' },
+                arrows: c.bidirectional ? '' : 'to'
+            };
+        }));
+
+        const container = document.getElementById('grafo-fisei');
+        const data = { nodes: nodes, edges: edges };
+        const options = {
+            nodes: {
+                margin: 12,
+                shapeProperties: { borderRadius: 8 }
+            },
+            edges: {
+                smooth: { type: 'continuous' },
+                color: { inherit: false }
+            },
+            physics: {
+                solver: 'forceAtlas2Based',
+                forceAtlas2Based: {
+                    gravitationalConstant: -45,
+                    springLength: 100,
+                    springConstant: 0.08
+                },
+                stabilization: { iterations: 150 }
+            },
+            interaction: {
+                navigationButtons: true,
+                hover: true,
+                tooltipDelay: 100
+            }
+        };
+
+        new vis.Network(container, data, options);
+    });
+</script>
+{% endblock %}

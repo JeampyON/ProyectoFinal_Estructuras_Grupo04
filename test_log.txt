@@ -1,0 +1,191 @@
+Creating test database for alias 'default'...
+.EEEEEEE................EEEE.EEE
+======================================================================
+ERROR: test_login_exitoso (tests.test_sistema_completo.AutenticacionTests.test_login_exitoso)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 31, in test_login_exitoso
+    response = self.client.post(reverse('login'), {
+                                ~~~~~~~^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'login' not found. 'login' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_login_fallido (tests.test_sistema_completo.AutenticacionTests.test_login_fallido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 39, in test_login_fallido
+    response = self.client.post(reverse('login'), {
+                                ~~~~~~~^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'login' not found. 'login' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_redireccion_sin_login (tests.test_sistema_completo.AutenticacionTests.test_redireccion_sin_login)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 47, in test_redireccion_sin_login
+    urls = [reverse('estado_cola'), reverse('mis_tramites'), reverse('historial:historial')]
+            ~~~~~~~^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'estado_cola' not found. 'estado_cola' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_buscar_documento (tests.test_sistema_completo.DocumentosTests.test_buscar_documento)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 187, in test_buscar_documento
+    response = self.client.get(reverse('jerarquia') + "?q=reglamento")
+                               ~~~~~~~^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'jerarquia' not found. 'jerarquia' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_crear_nodo_como_admin (tests.test_sistema_completo.DocumentosTests.test_crear_nodo_como_admin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 178, in test_crear_nodo_como_admin
+    response = self.client.post(reverse('crear_nodo'), {
+                                ~~~~~~~^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'crear_nodo' not found. 'crear_nodo' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_crear_nodo_solo_admin (tests.test_sistema_completo.DocumentosTests.test_crear_nodo_solo_admin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 173, in test_crear_nodo_solo_admin
+    response = self.client.post(reverse('crear_nodo'), {'nombre': 'Nuevo', 'tipo': 'area'})
+                                ~~~~~~~^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'crear_nodo' not found. 'crear_nodo' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_ver_jerarquia (tests.test_sistema_completo.DocumentosTests.test_ver_jerarquia)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 168, in test_ver_jerarquia
+    response = self.client.get(reverse('jerarquia'))
+                               ~~~~~~~^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'jerarquia' not found. 'jerarquia' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_cambiar_estado_tramite (tests.test_sistema_completo.TramitesTests.test_cambiar_estado_tramite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 139, in test_cambiar_estado_tramite
+    response = self.client.post(reverse('detalle_tramite_admin', args=[tramite.id]), {
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'detalle_tramite_admin' not found. 'detalle_tramite_admin' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_crear_tramite (tests.test_sistema_completo.TramitesTests.test_crear_tramite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 118, in test_crear_tramite
+    response = self.client.post(reverse('solicitar_tramite'), {
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'solicitar_tramite' not found. 'solicitar_tramite' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_estudiante_no_puede_cambiar_estado (tests.test_sistema_completo.TramitesTests.test_estudiante_no_puede_cambiar_estado)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 150, in test_estudiante_no_puede_cambiar_estado
+    response = self.client.post(reverse('detalle_tramite_admin', args=[tramite.id]), {
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'detalle_tramite_admin' not found. 'detalle_tramite_admin' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_listar_tramites_propios (tests.test_sistema_completo.TramitesTests.test_listar_tramites_propios)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 132, in test_listar_tramites_propios
+    response = self.client.get(reverse('mis_tramites'))
+                               ~~~~~~~^^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'mis_tramites' not found. 'mis_tramites' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_estado_cola_visible (tests.test_sistema_completo.TurnosTests.test_estado_cola_visible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 77, in test_estado_cola_visible
+    response = self.client.get(reverse('estado_cola'))
+                               ~~~~~~~^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'estado_cola' not found. 'estado_cola' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_llamar_turno (tests.test_sistema_completo.TurnosTests.test_llamar_turno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 88, in test_llamar_turno
+    response = self.client.post(reverse('llamar_siguiente'))
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'llamar_siguiente' not found. 'llamar_siguiente' is not a valid view function or pattern name.
+
+======================================================================
+ERROR: test_solicitar_turno (tests.test_sistema_completo.TurnosTests.test_solicitar_turno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\tests\test_sistema_completo.py", line 71, in test_solicitar_turno
+    response = self.client.post(reverse('solicitar_turno'), {'motivo': 'tramite'})
+                                ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "c:\Users\Jean\Desktop\proyecto Estructuras kkkkkk\SMART_FISEI-main\venv\Lib\site-packages\django\urls\resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'solicitar_turno' not found. 'solicitar_turno' is not a valid view function or pattern name.
+
+----------------------------------------------------------------------
+Ran 32 tests in 72.436s
+
+FAILED (errors=14)
+Destroying test database for alias 'default'...
+Found 32 test(s).
+System check identified no issues (0 silenced).
